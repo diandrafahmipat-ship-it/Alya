@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surat Cinta & Kenangan Indah Kita | Teruntuk Sayangku ♥</title>
+  <meta name="description" content="Situs interaktif berisi pesan mendalam, curahan hati, dan album foto kenangan manis perjalanan cinta kita. Bukalah surat rahasia ini sepenuh hati.">
+  
+  <!-- SEO & Open Graph for romantic preview if shared -->
+  <meta property="og:title" content="Surat Cinta & Kenangan Indah Kita | Teruntuk Sayangku ♥">
+  <meta property="og:description" content="Sebuah ruang penuh cinta untuk merayakan momen manis bersama. Masukkan kode rahasia kita untuk membukanya.">
+  <meta property="og:type" content="website">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BACKGROUND BOKEH EFFECTS & STUDY LIGHT -->
+  <div class="bokeh-container" aria-hidden="true">
+    <div class="bokeh-orb"></div>
+    <div class="bokeh-orb"></div>
+    <div class="bokeh-orb"></div>
+  </div>
+  <div class="desk-light-overlay" aria-hidden="true"></div>
+
+  <!-- FLOATING PARTICLE CANVAS -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- MUSIC TOGGLE BUTTON -->
+  <button id="music-toggle" class="music-toggle" aria-label="Nyalakan/Matikan Musik Latar" type="button">
+    <svg viewBox="0 0 24 24" class="music-icon" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6zm-2 16c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+    </svg>
+  </button>
+
+  <!-- BACKGROUND AUDIO -->
+  <!-- Using a highly romantic, high-quality delicate piano track preview from Mixkit -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="https://assets.mixkit.co/music/preview/mixkit-delicate-piano-1490.mp3" type="audio/mpeg">
+    Browser Anda tidak mendukung elemen audio.
+  </audio>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="app-container">
+
+    <!-- 1. ENVELOPE SCREEN (INITIAL VIEW) -->
+    <section class="envelope-screen" id="envelope-screen">
+      
+      <!-- Screen Heading (SEO semantic requirement) -->
+      <h1 style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0;">Situs Memori Interaktif Cinta Kita</h1>
+
+      <!-- The 3D-styled Interactive Envelope -->
+      <div class="envelope-wrapper" id="interactive-envelope" aria-label="Amplop Cinta 3D Interaktif">
+        <div class="envelope">
+          <!-- Top opening flap -->
+          <div class="envelope-flap" id="envelope-flap"></div>
+          
+          <!-- Front folds overlap -->
+          <div class="envelope-left"></div>
+          <div class="envelope-right"></div>
+          <div class="envelope-bottom"></div>
+          
+          <!-- Dummy letter inside (slides up) -->
+          <div class="dummy-letter" id="dummy-letter-mock">
+            <div class="dummy-letter-line"></div>
+            <div class="dummy-letter-line medium"></div>
+            <div class="dummy-letter-line"></div>
+            <div class="dummy-letter-line short"></div>
+            <div class="dummy-letter-line"></div>
+          </div>
+          
+          <!-- Wax Seal -->
+          <div class="wax-seal" id="wax-seal" role="button" aria-label="Segel Lilin Hati Merah">
+            <svg viewBox="0 0 24 24" class="seal-heart" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Password Entry Panel -->
+      <div class="password-box" id="password-box">
+        <input type="text" id="password-input" placeholder="Masukkan kode rahasia kita..." autofocus autocomplete="off">
+        <button id="submit-btn" class="submit-btn" aria-label="Buka Amplop" type="button">
+          <svg viewBox="0 0 24 24" class="btn-heart-icon" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </button>
+      </div>
+      <p class="error-hint" id="error-hint">Kode salah, coba lagi sayang... ♥</p>
+    </section>
+
+    <!-- 2. EXPANDED DIGITAL LETTER SCREEN -->
+    <article class="letter-screen" id="letter-screen">
+      <div class="letter-paper">
+        <!-- Letter Main Title -->
+        <header>
+          <h2 class="letter-title">Pesan Hangat untuk Sayangku</h2>
+        </header>
+
+        <!-- Letter Body Text & Polaroids -->
+        <section class="letter-content">
+          <p>
+            HALLLOOOOO SAYANG!!!!! SELAMAT PAGI/SIANG/SORE/MALAM YAWWW, POKOKNYA TERGANTUNG KAMU BACA INI KAPAN XIXIXIX...  ⊂((・▽・))⊃🌺🌺🌺🌺💓💓💓💖💖💖🪷🪷🌹🌹🌹💐💐🌷🌷✨✨
+          </p>
+
+          <p>
+            Aku sangat senang kamu membuka surat ini!! surat ini aku tulis sepenuh hati dengan perasaan sangat sangat sangat bahagia banget banget banget infinity pokonya!!! di surat ini aku mau ungkapkan isi hati dan pikiran ku kepada mu wahai sayang ku... hmmm.. tadinya aku mau bikin surat yang cukup formal.. namun ku rasa itu tak perlu... aku ingin bebas menyampaikan isi hati dan pikiran ku ini tanpa terikat format yang baku... (´∩｡• ᵕ •｡∩`)💓💓💓💖💖💖🪷🪷🌹🌹💐💐🌷🌷🌺🌺✨✨✨
+          </p>
+
+          <p>
+            hmmm... mau nulis apa ya... mulai dari mana ya... oh iya! aku mau berterimakasih ke diri kamu ya sayang ku...aku bener bener berterimakasih infinityyyyy ke diri kamu sayang... Kamu udah PERFECT dari segala aspek tanpa terkecuali.. Kamu itu benar-benar bisa dengan sempurna memahami aku sepenuhnya, kamu udah selalu mencintai ku dan menyayangi ku dengan sempurna, kamu udah selalu effort sangat sangat sangat sangat infinity besarnya kepada diri ku sayang dan tentunya kepada keluarga ku juga, Kamu udah selalu nemenin aku di kala aku kesepian, kamu udah selalu jadi tempat curhat ku, kamu udah selalu jadi tempat aku berdiskusi ide ide ku yang bahkan banyak orang tak mendukungnya, kamu udah selalu support aku dengan segala cara dengan sempurna, kamu udah bantu aku kembali bangkit berkali-kali dari kegagalan, kamu selalu menghibur ku di kala aku sedih, kamu selalu meyakinkan ku atas pilihan ku, Kemu selalu membantu ku dalam menentukan jalan hidup, kamu udah selalu jadi bunga terindah yang membuat ku terpukau setiap aku melihat mu, kamu udah selalu ajarin aku banyak hal.... hmmm apa lagi ya? semakin ku pikirkan semakin menunjukan bahwa kamu semakin lebih dari kata sempurna itu sendiri... jika ku pikirkan lebih dalam lagi segala kebaikan kamu, kayaknya ini surat Ndak bisa kelar dalam semalam deh xixixixixi... intinya banyak banget banget banget banget infinity!!!!! ( ◜‿◝ )💓💓💖💖💖💖💖💖🌷🌷🌷🌺🌺🌺🌺✨✨✨
+          </p>
+
+          <p>
+            banyak banget ya kebaikan yang kamu ciptakan, lantas... kenapa kamu masih menyebut diri mu tidak sempurna? mengapa kamu insecure dengan orang lain? xixixixixi.... sayang, lihatlah surat ini... seberapa sempurna kah diri mu? sadarlah bahwa kamu sangat sangat sempurna, Kamu kuat, kamu hebat, kamu cantikk, kamu tulus, kamu manis, kamu baik kamu rajin , kamu mandiri, kamu pintar!! semuanya infinity!!!! jadi tidak perlu merasa rendah diri yaw!! kamu perempuan Ter SEMPURNA!!! TER SEMPURNA!!! LEBIH DARI KATA SEMPURNA ITU SENDIRI!!! JANGAN OVER THINKING KAN DIRI MU SENDIRI(つ✧ω✧)つ🌹🌹🌹🌹🌹🌹🌹🌹❤️❤️❤️❤️❤️❤️❤️🍁🍁🍁🍁🍁🍁🍁✨✨✨✨✨
+          </p>
+
+          <p>
+            Huft.... saat menulis surat ini... air mata ku terjatuh berkali-kali xixixixixi.... aku sangat bahagia banget banget banget banget banget banget infinity!!! bahkan hingga aku tidak mau ditinggal oleh mu xixixixi... ini sangat berat bagi diri ku sayang untuk kembali LDR lagi... huft... meski malam ini aku masih satu atap dengan mu yang sedang tertidur lelap di sofa itu... pikiran ku sudah membayangkan ketika aku membuka pintu kamar dan melihat keluar... suasananya sepi... dingin... diri ku saat itu pasti akan sangat merindukan senyuman dan tatapan manis mu itu yang menyimpan kehangatan bagi ku... setiap pergi ke dapur pasti nantinya aku akan menoleh kebelakang dan membayangkan diri mu yang sedang menatap ku sambil tersenyum lalu engkau mengucapkan “Ganteng banget sayang/apa?” atau sekedar mengangguk sambil tersipu malu.... ketika aku kembali ke kamar... tubuh ku akan sangat lemas, kamar ku di penuhi bayangan diri mu... ketika aku sedang sedih duduk di kasur, bayangan mu akan menghampiri diri ku dan mengelus kepala ku... ketika aku sedang mengenakan tugas, bayangan diri mu menghampiri ku dan duduk di sebelah ku... ketika aku sedang berusaha menghibur diri dengan menonton YouTube/Anime pasti bayangan mu akan mendekati ku kembali dan menemani menonton seraya mengobrol... di saat aku sedang sangat fokus mengerjakan tugas, bayangan diri mu menemani ku di kasur sambil tertidur melihat apa yang sedang aku kerjakan.... bahkan ketika aku tertidur di kasur, bayangan mu menghampiri ku sambil memeluk diri ku dengan erat... ketika aku terbaring lemas... bayangan mu menaruh diri ku di pangkuan mu.... jika aku boleh jujur...saat aku menulis ini... dada ku sesak, aku menangis namun berusaha untuk diam... badan ku benar banar lemas... aku bertanya kepada diri ku sendiri “haruskah aku melanjutkan menulis ini? bisakah kita segera ke chapter lain?“.... maafkan aku ya yang terlalu cengeng ini... aku berusaha kuat agar bisa seperti mu... (っ.❛ ᴗ ❛.)っ💓💓💓💓💖💖💖💖🌷🌷🌷🌺🌺🌺🌺🪷🪷🪷💐💐💐🌹🌹❤️❤️🍁🍁✨✨✨✨✨✨✨
+          </p>
+
+          <p>
+            hey!! kamu masih di sini? masih membaca ini?? aku tidak melihat mu... namun, biarkan aku meraba raba dengan pikiran ku dan hati ku... kamu berkaca-kaca?? atau menangis???... Bayangan ku di pikiran mu, Tolong selimuti gadis ini... peluk dia... temani dia.Lindungi dia sekuat tenaga mu... wahai bayangan diri ku di hati dan pikiran mu... ku mohon jangan pernah meninggalkan dirinya bahkan hingga wujud asli diri ku telah tiada... ku mohon...maafkan diri ku ini yang saat itu mungkin tidak ada di samping mu langsung... aku berusaha sekuat tenang, akan ku serahkan semuanya demi memperjuangkan diri mu... bahkan jika itu bayarannya nyawa dan jiwa ku sendiri...tolong doakan aku, dukung aku terus yawww  (o´･_･)っ🌹🌹🌹❤️❤️❤️🍁🍁🍁🍁✨✨✨
+          </p>
+
+          <p>
+            Dimana diri ku yang sebenarnya? xixixixixi... Aku ada di sini sayang ku, meski kita berjauhan (LDR)... aku tetap ada di sini... Kita bisa discord'an, Chat'an, video call'an, dan lainnya xixixixixi... tenang saja ya sayang ku!! kita tetep bisa ngobrol, tetep bisa sayang sayangan, tetep bisa bucin, tetep bisa saling melihat... jadi kamu jangan khawatir ya sayang ku!! (btw, aku juga lagi yakinin diri ku sendiri untuk “tenang, jangan sedih... kan masih bisa dc an, telfonan, dll jadi ngga harus di rl“... unik ya diri ku ini xixixixi). <br>
+            Liburan ini asik banget loh!! kita bisa habisin waktu berdua buat main minecraft sambil bucin, LIBURNYA NYARIS 2 BULAN!! KITA BISA FULLL BUCINNNNNB YEAYYYYYYYYYY!!!!... NGGA SABAR PENGEN TELFONAN SAMA KAMU!!! UwU.... PASTI BAKAL SERU BANGEG BANGEG BANGET INFINITYYY!!! /pegang kedua tangan kamu lalu ajak kamu muter muter sambil lompat lompat.... (つ≧▽≦)つ(つ≧▽≦)つ(つ≧▽≦)つ(つ≧▽≦)つ(つ≧▽≦)つ🌹🌹🌹🌹🌹🌹🌹🌹❤️❤️❤️❤️❤️🍁🍁🍁🍁💐💐💐💐🪷🪷🪷🪷🌺🌺🌺🌺🌷🌷🌷💓💓💓💖💖💖✨✨✨
+          </p>
+
+          <p>
+            Aku akan selalu support kamu, akan selalu bersama kamu selama lamanya!! akan berusaha semaksimal mungkin untuk jadi suami kamu... aku berusaha untuk jadi tempat ternyaman kamu, Jadi tempat curhat mu ketika ada banyak sekali pikiran yang ada di kepala mu, Menjadi penghibur mu di kala kamu di tutupi awan kesedihan, aku siap menjadi segala galanya untuk diri mu wahai sayang ku!!! jadi tenang aja ya sayang... jangan ngerasa kamu sendirian!! ada aku di sini wahai sayang ku!! pacar ku!! cewe ku!! dunia ku!! istri ku!! semesta ku!! segala-galanya pokonya!! mmwahh!!! (つ≧▽≦)つ🍁🍁🍁🍁🍁🍁🍁🍁🌹🌹🌹🌹❤️❤️❤️❤️✨✨✨✨
+          </p>
+
+          <p>
+            Hmmm... apa lagi ya?? oh ya, dimana pun kamu berada hati-hati ya sayang... kalo lagi mau berkendara JANGAN NGEBUT NGEBUT!! kalo kamu ngebut maka ingatlah aku bakal marah besar... jangan sampai kamu telat makan!! fyi, Makan itu sangat mempengaruhi mood tahu!! jadi kalo pikiran mu kerasanya banyak banget atau mood nya lagi buruk, coba deh makan dan relax lah sebentar, itu akan ngebantu kamu banget!!... Terus tidurnya jangan kebiasaan begadang ya!! selain makan, tidur juga bisa ganggu mood kamu ya sayang... jadi tidur gasik yaww kalo emang bisa... Terus juga makan dan minumannya yang baik yaww!! jangan sampe salah makan atau minum ya biar kamu Ndak sakit sayang!! Kalo kamu lagi over thinking atau lagi stress atau lagi ngerasa down, Tolong baca buku yang udah aku kasih ke kamu ya sayang... tolong di baca dan di pahami, aku harap itu bisa menjadi penenang kamu atau bahkan solusi dari tantangan yang kamu hadapi... saat di kost nanti atau mau keluar kemana pun itu usahakan jangan sendirian ya, jangan pulang malam-malam!!... terus juga JANGAN KECAPEAN WOIII!!! KALO AKU DI SANA KU DOBRAK PINTU KOST MU, KU LEMPAR KAMU KE KASUR DAN KU SELIMUTIN TERUS KU PAKSA BOBO!!! NGGA BOLEH KECAPEAN!! PAHAM???!!!! AKU BAKAL SANGAT SANGAT SANGAT SANGAT MURKA KALO SAMPE KAMU KENAPA KENAPA GARA GARA KECAPEAN!!! hmmmphm... JAGA KESEHATAN DAN KESELAMATAN KAMU YA SAYANG DIMANA PUN ITU DAN KAPAN PUN ITU YA!! banyak banget yang aku ingin ingetin lagi sebenernya, cuman sambil jalan aja ya sayang ku xixixixi... oh iya sama aku mau ingetin jangan lupa minum sehabis makan ya wleee!! (~￣³￣)~🌺🌺🌺🌺🌷🌷🌷💓💓💖💖💖💐💐💐🪷🪷🪷✨✨✨
+          </p>
+
+          <p>
+            Emmmm.. sayang, aku mau minta maaf ya sayang atas kejadian itu (ku yakin kamu tahu apa yang ku maksud), aku bener bener menyesal...aku bener bener paham aku salah... maafkan aku karena aku waktu itu terlalu bersemangat, saat itu aku bener bener sangat sangat sangat bersemangat untuk membuat kamu bahagia, Namun aku sadar itu ternyata berlebihan sehingga ngebuat kamu huft... aku bener bener minta maaf banget karena udah ngerusak malam yang seharusnya jadi waktu untuk kita bersenang-senang, aku sangat sangat merasa menyesal... aku tahu ini sangat sulit untuk di maafkan... namun, aku mohon... maafkanlah diri ku...akan ku lakukan apapun itu demi membuat mu pulih...aku juga mau minta maaf aku Asalam kamu di sini aku ngelakuin banyak kesalahan ataupun perkataan dan perbuatan yang di sengaja maupun tidak di sengaja yang menggores hati dan pikiran mu... aku akan berusaha menjadi jauh lebih baik lagi... aku janji pada mu... ( ◜‿◝ )❤️❤️❤️🌺🌺🌺🍁🍁🍁🌹🌹🌺🌺🌷🌷💓💓💓💖💖💐💐🪷🪷✨✨✨
+          </p>
+
+          <p>
+            Saat kamu ke sini ada banyak momen yang sangat sangat sangat sangat sangat indahhhhhh infinityyyyy infinityyyy MORE MORE MORE!! meski Ndak semuanya diabadikan melalui foto dan video... Yuk kita bahas momen yang terdokumentasikan...
+          </p>
+
+          <p>
+            Selamat datang di nostalgia!!! njir namanya udah “nostalgia“ ngga tuh xixixixixi... (♡ω♡ ) ~🌹🌹🌹🌹❤️🍁🍁🌺🌺🌷🌷💓💓💖💖💐💐🪷🪷✨✨✨
+          </p>
+
+          <!-- POLAROID GALLERY SECTION -->
+          <div class="polaroid-gallery">
+            
+            <!-- Polaroid 1 -->
+            <figure class="polaroid rotate-left" id="photo-baturaden">
+              <img src="Foto yang perlu dimasukan/1.jpeg" alt="Destinasi Pertama Baturaden" loading="lazy">
+              <figcaption class="polaroid-caption">Pertama kalinya ke Baturaden 🌲</figcaption>
+            </figure>
+
+            <p>
+              Inget ngga destinasi pertama yang kita tuju? apa namanya? jika kamu jawab dalam hati “Baturadennnn!!!“ iyap, jawaban kamu tepat sekali sayang... di liburan ini kita makan bakso, terus keliling keliling (kebagian atasnya)... <br>
+              saat kamu keliling keliling dengan adek mu, sebenernya aku pengen banget ikut sama kamu keliling keliling atau bahkan main kejar-kejaran sama kamu... aku terus menerus ambil ambil momen untuk lihat diri kamu... aku ngelihat kamu sangat bersenang senang buat kesana kemari, mencari pinus kah? daunnya? melihat lihat tumbuhan sekitar? kamu aktif sekali... ingin sekali kaki ku bergerak untuk mengejar mu, namun saat itu aku masih sangatlah malu dan takut... aku juga ngefoto kamu diam diam untuk kenang kengan ku dan buat di post xixixixi... selain itu aku juga tahu kalo kamu tahu aku lagi foto kamu pasti kamu bakal Ndak mau/alihkan pandangan, jadinya aku diem diem aja deh wlee!! :p
+            </p>
+
+            <!-- Polaroid 2 -->
+            <figure class="polaroid rotate-right" id="photo-photobooth">
+              <img src="Foto yang perlu dimasukan/2.jpeg" alt="Photobooth di Rita Mall" loading="lazy">
+              <figcaption class="polaroid-caption">Photobooth Rita Mall 📸</figcaption>
+            </figure>
+
+            <p>
+              Ini pasti jadi salah satu tujuan yang kamu ingin inginkan banget, apalagi kalo bukan photobooth xixixixi... eh bener kan ya namanya photobooth? bener deh kayaknya, xixixixixixi... saat itu aku bener bener ngga duga bahwa ternyata kita di suruh untuk main oleh ibu ku dan aku langsung nyusun rencana untuk pilih Rita Mall agar bisa photobooth... Oh iya, Fun fact... sekitar 4 harian sebelum kamu ke sini, aku cari tahu tentang photobooth nya dia google bahkan sampe ke IG photobooth nya, bahkan informasi yang lainnya... dan bahannya lagi aku sampe konsultasi ke si Hanif terkait hal ini dan diskusi sama dia, hasil diskusinya... hasil diskusinya aku nyusun banyak banget plan, salah satunya photobooth yang di Rita itu... aku dan kamu berangkat ke mall Rita dan ternyata mereka pada mau makan dulu, di otak ku “aduh plan A gagal, yaudah improvisasi... eh iya, malah bagusan makan dulu ga sih? kan jadinya vibe keluarnya lebih masuk akal karena lagi makan bukan lagi main/seru seruan“, di situ aku arahin kita ke photobooth dulu soalnya aku udah prediksi bahwa bakal ada kemungkinan di susulin, jadi mending habisin waktu utama(golden time/waktu aman) nya untuk foto dulu biar nanti masa tenggang nya di gramed agar mereka tahunya kita ke gramed xixixixi... inget ngga kita di gramed sempet hampir saling ngambek gara gara kamu Ndak mau nunjukin komik yang kamu baca? terus juga kita Nemu buku “cara memahami pria/wanita“ xixixixi... seru banget banget banget infinity ke gramed sama kamu sayang!!!. Habis itu kita main Timezone, di timezone nya asli aku pengen kamu banyak main eh malah adek ku sama mba diyah mau banyak main mesin capit jadinya ya sebenernya di sini agak sedikit gagal rencana ku.... cuman ndakpapa deh, Terus kita mampir ke Mr DIY. oh iya, kita sempet berkali kali rebutan bayar sampe pada mbak mbak nya ketawa lohhh... xixixixi, kamu sempet ngambek juga!!... gemesin ngambek kamu ini sayang kuu mmwahh!! (つ≧▽≦)つ🌺🌺🌷🌷💓💓💖💐🪷🪷🪷❤️❤️✨✨✨
+            </p>
+
+            <!-- Polaroid 3 -->
+            <figure class="polaroid rotate-slight-left" id="photo-mrdiy">
+              <img src="Foto yang perlu dimasukan/3.jpeg" alt="Mr DIY Boneka Capybara" loading="lazy">
+              <figcaption class="polaroid-caption">Di Mr. DIY Nyari Cappu Bara 🧸</figcaption>
+            </figure>
+
+            <p>
+              okeyyy tibalah kita di Mr. DIY, sebenernya di sini aku mau foto kamu banyak, cuman aku takutnya kamu sadar jadi aku harus bruu buru dan fotonya malah blur hiks... padahal bagus banget itu kalo Ndak blur.. makasih banget ya sayang di sini kamu udah beliin adek ku boneka, Fun fact... Itu jadi boneka favorit adek ku... dari mana aku tahu? aku masuk kamar nya dan liat boneka cappu Baranya di letakan di atas kasur seperti bekas di mainkan... xixixixi... makaciw banget banget infinity ya sayang ku!! mmwahh!! akan aku bales kok PASTI! ꒰⑅ᵕ༚ᵕ꒱˖🌺🌺🌷🌷🌷💓💖💖💖💐💐🪷🪷🪷❤️❤️✨✨✨
+            </p>
+
+            <!-- Polaroid 4 -->
+            <figure class="polaroid rotate-slight-right" id="photo-minecraft">
+              <img src="Foto yang perlu dimasukan/4.jpeg" alt="Alya main Minecraft" loading="lazy">
+              <figcaption class="polaroid-caption">Alya Main Minecraft di Leptop 🎮</figcaption>
+            </figure>
+
+            <p>
+              xixixixiix, ini gemesin banget sayang kamu main Minecraft di leptop ku... aku sebenernya udah rencanain ini dari lama banget biar kamu main Minecraft di hp ku dan pat-pat hewannya... aku tahu kamu pasti bakal suka banget xixixi, gems banget banget banget banget infinityyyy ayank ku iniiii Uwaaaaa!!! dan ini mau aku post juga nanti di SG (kenapa kok aku post nya telat banget? sengaja biar di kira orang lama sekaligus biar makin berasa nostalgia dan momentnnya) (つ≧▽≦)つ🌺🌺🌷🌷🌷💓💖💖💐💐💐🪷🪷❤️❤️❤️✨✨✨✨
+            </p>
+
+            <!-- Polaroid 5 -->
+            <figure class="polaroid rotate-left" id="photo-snack">
+              <img src="Foto yang perlu dimasukan/5.jpeg" alt="Jajan Bareng Keluarga" loading="lazy">
+              <figcaption class="polaroid-caption">Jajan Bareng Keluarga Besar 🍿</figcaption>
+            </figure>
+
+            <p>
+              Cieee.. siapa tuh yang lagi beli?? xixixixixi... makaciw ya sayang udah banyak banget jajanin keluarga ku... aku senenggg banget banget banget infinityyyy bisa jajan bareng kamu wleeeeeee!!! :p
+            </p>
+
+            <!-- Side-by-side or Stacked Polaroids (6 and 7) -->
+            <div class="polaroid-row">
+              <figure class="polaroid rotate-slight-left" id="photo-aquarium">
+                <img src="Foto yang perlu dimasukan/6.jpeg" alt="Melihat Ikan dan Otter" loading="lazy">
+                <figcaption class="polaroid-caption">Jalan-jalan Lihat Otter Lucu 🦦</figcaption>
+              </figure>
+              <figure class="polaroid rotate-slight-right" id="photo-parrot">
+                <img src="Foto yang perlu dimasukan/7.jpeg" alt="Memberi Makan Kakak Tua" loading="lazy">
+                <figcaption class="polaroid-caption">Memberi Makan Kakak Tua 🦜</figcaption>
+              </figure>
+            </div>
+
+            <p>
+              SAMPAILAHHH KE SINIII XIXIXIXIIXI... jujur di sini aku bener bener banyakkk banget banget banget nge fotoin kamu... bahkan aku yakin ayah ibu mu tahu aku lagi ngapain xixixixixi... cuman ndakpapa sayang ku... jangan dipikirkan... kita awalnya tuh masuk, terus mau ngasih makan lele di luar eh tapi malah di suruh masuk... yaudah kita masuk dan liat liat ikan, terus habis liat liat ikan... kita kalo ga salah liat-liat mobil antik terus nukerin voucher biar jadi ice cream... habis itu kita liat hewan yang di kandang, ada kaya ayam dan merkat? atau apa sih nama hewannya.. mirip kaya outter... Habis itu kita liat otter, jujur aku senang banget banget bangettttt INFINITYYY sikap kamu bener bener ceria banget kaya begitu... INI YANG SELAMA INI AKU MAU DARI SEORANG CEWE!! AKU MAU CEWE KAYA GINI!!! gemesinnnn banget banget bangettt infinityyyyy (つ≧▽≦)つ🌺🌺🌷🌷💓💓💖💐💐💐🪷🪷❤️❤️✨✨✨.. <br>
+              habis itu kita lanjut liat kolam renang, Uh ada untungnya juga tasnya ketingalan... kalo beranang itu bakal penuh banget sih... terus kita beli pizza dan makan toppoki, kamu beliin aku dumpling... jujur itu enak banget banget banget infinity, makaciwww banyak banyakkk banget ya sayang udah teraktir akuuu... UwU... habis itu kita jalan jalan liat liat burung deh... xixixixi aku seneng banget sampingan sama kamu sayang, bahkan pengen banget banget banget infinity gandeng tangan kamu..  terus habis itu kamu kasih makan kakak tua, kita lama banget liatin kakak tua xixixixi... habis liatin kakak tua, kita lanjut liatin Kalkun? eh apa sih namanya? bener kalkun kah? lupa namanya... dan habis itu kita pulang deh... maap yak kalo ada alur yang ke skip atau ngga urut, aku ngetik ini setengah sadar xixixixi... aku bener bener ngebut banget perihal waktunya karena rencananya aku mau selesaikan ini sebelum kamu pergi biar bisa di baca di perjalanan/kost...
+            </p>
+
+            <p>
+              JALAN JALAN SAMA KAMU ITU SERU BANGEG BANGET BANGET BANGET INFINITY!! BANYAK MOMEN YANG INDAHHH DAN SERU BANGET BANGEG BANGET INFINITY LAINNYA TAPI NGGA KEDOKUMENTASI... (つ≧▽≦)つ🌺🌺🌷💓💓💖💖💐💐🪷🪷🪷❤️❤️🍁🍁🌹🌹✨✨✨
+            </p>
+
+            <p>
+              ehh... ngga kerasa udah sampe ujung nih, Sayang... kamu hebat banget banget banget banget banget infinityy bisa baca sejauh ini... aku bener bener sangat merasa di hargain banget... xixixixi... (つ≧▽≦)つ(つ≧▽≦)つ(つ≧▽≦)つ💓💓💖💖💖💐💐🪷🪷🪷❤️🍁🍁🌹🌹🌷🌷🌺🌺✨✨✨
+            </p>
+
+            <p>
+              Yang terakhir... Aku mau ingetin ke diri kamu ya sayang ku, ada banyak tantangan yang harus kita hadapi berdua... aku paham tantangan ini sangatlah berat... Tapi tenang saja, LAWANN!!!!!... mwlangkahlah perlahan-lahan... gagal? coba lagi!! gagal lagi? coba lagi!!! NGGA ADA KATA MENYERAH!! KITA SAMA SAMA BERJUANG!!! SEMANGATTT!!! HADAPIII DENGAN BERANI!! HADAPI SEMUANYA!!! JAGA DENGAN BAIK SSMUANYA!!! AKU YAKIN KITA BISA WAHAI ISTRI KU!!! SEMANGATTTTTTTTTTTTT!!! JANGAN MUSAH PUTUS ASA! ANGKAT DAGU MU, TATAP LURUS KE DEPAN!! SEMUA AKAN BAIK BAIK SAJA JIKA KITA TERUS BERJUANG DAN BERSAMA(つ≧▽≦)つ(つ≧▽≦)つ(つ≧▽≦)つ(つ≧≧▽≦)つ(つ✧ω✧)つ(つ✧ω✧)つ(つ✧ω✧)つ(つ✧ω✧)つ(つ✧ω✧)つ💐💐🪷🪷🪷🪷💓💖💖❤️❤️🌹🍁🌹🌷🌷🌺🌺🌺✨✨✨✨✨✨
+            </p>
+          </div>
+        </section>
+
+        <!-- Signature Closing -->
+        <footer>
+          <p class="signature-note">
+            I always love you infinity and forever anddd super duper more more more more wahai sayang ku!! cinta ku!! dunia ku!! semesta ku!! rumah ku!! istri ku!! segala-galanya!!!! MMMWAHHH!!!!!!!! /pelukkk kamu dengan sangat sangat eratttt (つ≧▽≦)つ💓💓💖💖💖💖💖❤️❤️❤️🍁🍁🍁🍁🍁🍁🍁💐💐💐🪷🌹🌹🌹🪷🪷🌷🌷🌺🌺✨✨✨
+          </p>
+        </footer>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- SVG filters for vintage deckled edge, ink bleeding, and paper grain effects -->
+  <svg style="position: absolute; width: 0; height: 0;" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Deckled edge filter for paper borders -->
+      <filter id="deckled-edge">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="4" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <!-- Ink bleeding filter for dip pen text lettering -->
+      <filter id="ink-bleed">
+        <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <!-- Microscopic tactile paper grain filter -->
+      <filter id="paper-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise" />
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.06 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Script Link -->
+  <script src="script.js"></script>
+</body>
+</html>
